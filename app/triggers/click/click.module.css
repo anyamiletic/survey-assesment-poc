@@ -1,0 +1,11 @@
+/* A CSS Module, so Next.js hashes this class name at build time
+ * (e.g. `click_publishButton__x7f2a`). It exists purely to demonstrate the
+ * failure mode: a PM who targets the class they see in devtools today gets a
+ * silently dead survey after your next refactor or build. */
+.publishButton {
+  border-radius: 0.375rem;
+  border: 1px solid rgb(203 213 225);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}

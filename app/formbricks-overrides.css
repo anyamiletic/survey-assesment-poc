@@ -1,0 +1,98 @@
+/* -----------------------------------------------------------------------------
+ * Formbricks custom CSS — requirement 3 (custom styling)
+ *
+ * Why this file can exist at all: Formbricks app surveys render INSIDE your DOM,
+ * under the container `#fbjs`. That means your stylesheet can reach them.
+ * (PostHog cannot be styled this way — its popover lives in a shadow root. See
+ * app/styling/page.tsx for what PostHog offers instead.)
+ *
+ * Two rules for keeping this maintainable:
+ *   1. Scope EVERYTHING under `#fbjs` so survey styles never leak into your app
+ *      and your app's global CSS never accidentally wins.
+ *   2. This file is the ONE deploy. After it ships, a PM restyles within these
+ *      tokens using the Formbricks theme editor and the per-survey override.
+ *
+ * Token and class names are the documented public surface:
+ * https://formbricks.com/docs/surveys/website-app-surveys/custom-css
+ * -------------------------------------------------------------------------- */
+
+#fbjs {
+  /* --- brand ------------------------------------------------------------- */
+  --fb-brand-color: #4338ca;
+  --fb-brand-text-color: #ffffff;
+
+  /* --- typography -------------------------------------------------------- */
+  --fb-heading-color: #0f172a;
+  --fb-subheading-color: #475569;
+
+  /* --- surface ----------------------------------------------------------- */
+  --fb-survey-background-color: #ffffff;
+  --fb-border-radius: 12px;
+
+  /* --- inputs ------------------------------------------------------------ */
+  --fb-input-bg-color: #f8fafc;
+  --fb-input-border-color: #cbd5e1;
+  --fb-input-color: #0f172a;
+  --fb-input-placeholder-color: #94a3b8;
+  --fb-input-font-size: 14px;
+  --fb-input-font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --fb-input-padding-x: 12px;
+  --fb-input-padding-y: 10px;
+  --fb-input-shadow: none;
+
+  /* --- choice options ---------------------------------------------------- */
+  --fb-option-bg-color: #ffffff;
+  --fb-option-label-color: #0f172a;
+  --fb-option-font-size: 14px;
+  --fb-option-padding-x: 12px;
+  --fb-option-padding-y: 10px;
+
+  /* --- buttons ----------------------------------------------------------- */
+  --fb-button-border-radius: 8px;
+  --fb-button-font-size: 14px;
+  --fb-button-font-weight: 600;
+
+  /* --- progress bar ------------------------------------------------------ */
+  --fb-progress-track-color: #e2e8f0;
+  --fb-progress-indicator-color: #4338ca;
+}
+
+/* Class-level overrides. The docs recommend !important on the exact targets you
+ * want to control, because the survey ships its own utility classes. */
+#fbjs .label-headline {
+  font-weight: 650 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#fbjs .button-custom {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08) !important;
+  transition: transform 120ms ease !important;
+}
+
+#fbjs .button-custom:active {
+  transform: translateY(1px) !important;
+}
+
+#fbjs .rounded-option {
+  border-radius: 10px !important;
+}
+
+/* Dark mode — proof that survey chrome can follow your design system, which is
+ * the part a themed vendor popover cannot do. */
+@media (prefers-color-scheme: dark) {
+  #fbjs {
+    --fb-survey-background-color: #0f172a;
+    --fb-heading-color: #f1f5f9;
+    --fb-subheading-color: #94a3b8;
+    --fb-input-bg-color: #1e293b;
+    --fb-input-border-color: #334155;
+    --fb-input-color: #f1f5f9;
+    --fb-option-bg-color: #1e293b;
+    --fb-option-label-color: #f1f5f9;
+    --fb-progress-track-color: #1e293b;
+  }
+}
+
+/* Escape hatch: if a control has no documented token, inspect the node under
+ * #fbjs and target it here. It is a private selector, so re-verify after every
+ * @formbricks/js upgrade — that is the maintenance cost of this approach. */
